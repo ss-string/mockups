@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>운세 일기 시안</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#dfe5e1;color:#1f2d2b;font:16px/1.55 -apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+button,textarea,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #c4512d;outline-offset:3px}
+.app{max-width:430px;min-height:780px;margin:0 auto;background:#f1f4f1;padding:28px 22px 96px;position:relative}
+.date{font-size:15px;color:#566663;margin:0}
+h1{font:700 25px/1.4 "Gowun Batang",serif;margin:2px 0 20px}
+h2{font:700 20px/1.5 "Gowun Batang",serif;margin:26px 0 10px}
+.saju{display:flex;gap:18px;align-items:center;background:#fff;border-radius:16px;padding:18px}
+.hz{font:700 40px/1.12 "Gowun Batang",serif;color:#173f3d;writing-mode:vertical-rl;flex:none}
+.saju p{margin:0}.saju .n{font-size:14px;color:#566663}.saju .l{font:700 18px/1.5 "Gowun Batang",serif}
+.score{font-size:14px;color:#40504d}.score b{color:#b04423;font-size:16px}
+.deck{display:flex;gap:10px}
+.deck button{flex:1;aspect-ratio:2/3.1;border-radius:14px;background:#173f3d;display:grid;place-items:center;transition:transform .2s}
+.deck button:hover{transform:translateY(-6px)}.deck svg{width:62%}
+.res{animation:up .5s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.pair{display:flex;gap:18px;align-items:center}
+.tarot{width:128px;flex:none;aspect-ratio:2/3.1;border-radius:14px;background:#173f3d;color:#eef3ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:700 17px "Gowun Batang",serif}
+.tarot svg{width:92px;height:112px}
+.pair p{margin:0}.pair .n{font-size:14px;color:#566663}
+.both{background:#fff;border-radius:16px;padding:20px;margin-top:18px}.both p{margin:0}.both .n{font-size:14px;color:#566663}
+.both .l{font:700 21px/1.5 "Gowun Batang",serif;margin:4px 0 10px}.both .s{color:#40504d}
+.cta{display:block;width:100%;min-height:52px;border-radius:14px;background:#c4512d;color:#fff;font-weight:700;margin-top:18px}
+.cta:disabled{background:#c9d1cd;color:#5a6865;cursor:default}
+.note{font-size:14px;color:#566663;text-align:center;margin:10px 0 0}
+.am{background:#e3eae5;border-radius:12px;padding:14px 16px;margin-bottom:24px}.am span{display:block;font-size:14px;color:#566663}
+.moods{display:flex;justify-content:space-between;margin-bottom:20px}
+.moods button{width:62px;padding:6px 0;border-radius:14px;font-size:14px}
+.moods svg{width:44px;height:44px;display:block;margin:0 auto 4px}
+.moods [aria-pressed=true]{background:#d5dfd9;font-weight:700}
+textarea,input{width:100%;border:1px solid #97a59f;border-radius:14px;background:#fff;padding:14px;font-size:16px}textarea{height:120px;resize:none}
+input{height:52px;-webkit-appearance:none;appearance:none}label{display:block;margin:0 0 18px}label span{display:block;margin-bottom:6px}
+.start svg{width:150px;height:150px;display:block;margin:34px auto 30px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 2px;text-align:center}
+.grid i{font-style:normal;font-size:13px;color:#566663}
+.grid button{height:52px;border-radius:10px;font-size:12px;color:#40504d}
+.grid svg{width:29px;height:29px;display:block;margin:1px auto 0}
+.grid .sel{background:#d5dfd9}.grid .none{color:#5f6e6a}
+.empty{display:block;width:27px;height:27px;border:1px dashed #a9b6b0;border-radius:50%;margin:2px auto 0}
+.entry{background:#fff;border-radius:16px;padding:18px;margin-top:18px}.entry p{margin:0}.entry .f{font-size:14px;color:#566663}.entry .t{font:400 18px/1.6 "Gowun Batang",serif;margin-top:8px}
+.sum{margin:0 0 18px;color:#40504d}
+.rec{margin:0;padding:0;list-style:none}.rec li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #d3dbd6}.rec b{text-align:right}
+nav{position:absolute;left:0;right:0;bottom:0;height:74px;background:#f8faf8;border-top:1px solid #d3dbd6;display:flex}
+nav button{flex:1;color:#566663}nav [aria-current=page]{color:#173f3d;font-weight:700}
+.demo{max-width:430px;margin:0 auto;padding:14px 22px 30px;font-size:14px;color:#435350}
+@media (prefers-reduced-motion:reduce){.res{animation:none}.deck button{transition:none}}
+</style></head><body>
+<main class="app">
+<section id="start" class="start"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="62" r="38" fill="#e9b765"/><g fill="none" stroke="#4d7d74" stroke-width="5" stroke-linecap="round"><path d="M8 100q17-15 34 0t34 0 34 0 34 0"/><path d="M8 118q17-15 34 0t34 0 34 0 34 0"/><path d="M8 136q17-15 34 0t34 0 34 0 34 0"/></g></svg>
+<h1>운세로 하루를 열고<br>일기로 닫아요</h1>
+<label><span>태어난 날</span><input type="date" id="birth" value="1995-05-12" max="2026-12-24"></label>
+<label><span>태어난 시각 (몰라도 됩니다)</span><input type="time" id="time"></label>
+<button class="cta" id="begin">오늘의 운세 보기</button></section>
+
+<section id="today" hidden><p class="date">12월 24일 목요일</p><h1>오늘의 운세</h1>
+<div class="saju"><div class="hz" lang="zh-Hant" aria-label="임신">壬申</div><div><p class="n">사주로 본 오늘: 검은 원숭이의 날</p><p class="l">물길이 천천히 바뀌는 날</p><p class="score">오늘의 흐름 <b>76</b></p></div></div>
+<div id="pick"><h2>이 하루를 어떻게 보낼까요?</h2><p class="sum">마음이 가는 타로 한 장을 고르세요.</p><div class="deck" id="deck"></div></div>
+<div id="res" class="res" hidden><h2>내가 고른 타로</h2><div class="pair"><div class="tarot" id="tc"></div><div><p class="n" id="tk"></p><p id="tm"></p></div></div>
+<div class="both"><p class="n">사주와 타로를 함께 읽으면</p><p class="l" id="bl"></p><p class="s" id="bs"></p></div>
+<button class="cta" id="go">하루를 마치고 일기 쓰기</button><p class="note">실제 앱에서는 저녁 알림으로 이어집니다</p></div></section>
+
+<section id="write" hidden><p class="date">12월 24일 저녁</p><h1>오늘은 어땠나요?</h1>
+<div class="am"><span id="ah"></span><div id="al"></div></div>
+<div class="moods" id="moods" role="group" aria-label="오늘의 기분"></div>
+<h2 id="q"></h2>
+<textarea id="txt" aria-labelledby="q" placeholder="한 줄만 써도 됩니다"></textarea>
+<button class="cta" id="save" disabled>기분을 고르면 저장할 수 있어요</button></section>
+
+<section id="book" hidden><p class="date">2026년</p><h1>12월의 일기</h1><p class="sum" id="sum"></p><div class="grid" id="grid"></div><div class="entry" id="entry" aria-live="polite"></div>
+<h2>12월 돌아보기</h2><ul class="rec" id="rec"></ul></section>
+<nav id="nav" hidden><button data-t="today">오늘</button><button data-t="book">일기장</button></nav>
+</main>
+<p class="demo">눌러 보는 시안입니다. 운세 문장, 점수, 12월 23일까지의 일기는 지어낸 예시입니다. 생일을 바꿔도 운세는 바뀌지 않으며, 입력한 내용은 저장되거나 전송되지 않습니다.</p>
+<script>
+const $=i=>document.getElementById(i);
+const S=b=>`<svg viewBox="0 0 92 112" aria-hidden="true" fill="none" stroke="#9dbdb4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const C=[
+{n:'은둔자',k:'혼자 비추는 등불',m:'답을 밖에서 찾기보다 조용히 스스로에게 물어보는 카드입니다.',l:'서두르지 말고, 먼저 내 마음부터 물어보세요',s:'답이 늦는 연락은 하루 더 두고, 저녁에 혼자 걷는 시간을 만들어 보세요.',q:'오늘 혼자 있을 때 어떤 생각이 들었나요?',a:S('<circle cx="46" cy="60" r="15" fill="#f0c98a" stroke="none"/><path d="M28 40h36l5 44H23zM36 40V28q10-14 20 0v12M18 96h56"/>')},
+{n:'별',k:'다시 찾는 희망',m:'지친 뒤에 찾아오는 회복과 기대를 뜻하는 카드입니다.',l:'느리게 흘러도, 바라는 쪽으로 가고 있어요',s:'결과를 재촉하기보다 바라는 일을 한 줄로 적어 두세요.',q:'오늘 작게라도 기대하게 된 일이 있었나요?',a:S('<path d="M46 14l8 25 26 1-21 16 7 26-20-15-20 15 7-26-21-16 26-1z" fill="#f0c98a" stroke="none"/><path d="M12 98q8-8 17 0t17 0 17 0 17 0"/>')},
+{n:'절제',k:'두 잔을 섞는 균형',m:'서로 다른 것을 알맞게 섞어 균형을 찾는 카드입니다.',l:'한쪽으로 기울기 전에, 천천히 섞어 보세요',s:'의견이 갈리면 바로 정하지 말고 양쪽에서 하나씩만 골라 보세요.',q:'오늘 무엇과 무엇 사이에서 균형을 잡았나요?',a:S('<path d="M12 22h28l-5 26H17zM52 68h28l-5 26H57z"/><path d="M36 42q24 4 28 24" stroke="#f0c98a" stroke-width="7"/>')}];
+const back='<svg viewBox="0 0 60 80" aria-hidden="true"><circle cx="30" cy="30" r="15" fill="#f0c98a"/><g fill="none" stroke="#9dbdb4" stroke-width="3" stroke-linecap="round"><path d="M4 50q6.500-6 13 0t13 0 13 0 13 0"/><path d="M4 60q6.500-6 13 0t13 0 13 0 13 0"/></g></svg>';
+const M=[['좋아요','#f0b45b','M14 26q8 9 16 0'],['편안해요','#9cc3a5','M15 27q7 5 14 0'],['보통이에요','#c5ccc4','M15 28h14'],['지쳤어요','#91aebd','M15 30q7-5 14 0'],['속상해요','#d58a74','M14 32q8-9 16 0']];
+const face=m=>`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="${M[m][1]}"/><g stroke="#1f2d2b" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M15 17v2M29 17v2"/><path d="${M[m][2]}"/></g></svg>`;
+const F=['먼저 건넨 인사가 돌아옵니다','작은 정리가 큰 걱정을 덜어 줍니다','말보다 듣는 쪽이 유리한 날입니다','미뤄 둔 일 하나를 끝내기 좋습니다','익숙한 길에서 새것을 봅니다'];
+const T=['오랜만에 친구에게 먼저 연락했다.','책상 서랍을 비웠더니 마음이 가볍다.','회의에서 말을 아꼈다. 잘한 것 같다.','미루던 병원 예약을 드디어 했다.','퇴근길에 처음 보는 빵집을 찾았다.'];
+const K=['푸른','붉은','노란','흰','검은'],A=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+const dayName=d=>{const i=((8+d-24)%60+60)%60;return K[Math.floor(i%10/2)]+' '+A[i%12]+'의 날'};
+const E={};for(let d=1;d<24;d++)if(![5,13].includes(d))E[d]={m:[0,1,2,1,3,0,4,1][d*3%8],c:[1,0,2,1,1,0,2][d%7],f:F[d%5],t:T[d%5]};
+let mood=null,sel=23,card=null;
+function show(t){['start','today','write','book'].forEach(x=>$(x).hidden=x!==t);$('nav').hidden=t==='start';document.querySelectorAll('nav button').forEach(b=>b.dataset.t===(t==='write'?'today':t)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(t==='book')draw();scrollTo(0,0)}
+$('begin').onclick=()=>show('today');
+$('deck').innerHTML=C.map((c,i)=>`<button data-c="${i}" aria-label="${i+1}번째 카드 고르기">${back}</button>`).join('');
+$('deck').onclick=e=>{const b=e.target.closest('button');if(!b)return;card=+b.dataset.c;const c=C[card];$('tc').innerHTML=c.a+c.n;$('tk').textContent=c.k;$('tm').textContent=c.m;$('bl').textContent=c.l;$('bs').textContent=c.s;$('pick').hidden=true;$('res').hidden=false};
+$('go').onclick=()=>{const c=C[card];$('ah').textContent='검은 원숭이의 날에 고른 '+c.n;$('al').textContent=c.l;$('q').textContent=c.q;show('write')};
+$('moods').innerHTML=M.map((m,i)=>`<button aria-pressed="false" data-m="${i}">${face(i)}${m[0]}</button>`).join('');
+$('moods').onclick=e=>{const b=e.target.closest('button');if(!b)return;mood=+b.dataset.m;[...$('moods').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('save').disabled=false;$('save').textContent='일기장에 남기기'};
+$('save').onclick=()=>{E[24]={m:mood,c:card,f:C[card].l,t:$('txt').value.trim()};sel=24;$('go').textContent='오늘 일기 고치기';show('book')};
+const top1=(k)=>{const n={};Object.values(E).forEach(e=>n[e[k]]=(n[e[k]]||0)+1);const b=Object.entries(n).sort((x,y)=>y[1]-x[1])[0];return[+b[0],b[1]]};
+function draw(){let h='일월화수목금토'.split('').map(x=>`<i>${x}</i>`).join('')+'<span></span><span></span>';
+for(let d=1;d<=31;d++)h+=`<button data-d="${d}" class="${d===sel?'sel':''} ${E[d]?'':'none'}" ${E[d]?'':'disabled'} aria-label="12월 ${d}일 ${E[d]?M[E[d].m][0]:'기록 없음'}">${d}${E[d]?face(E[d].m):'<span class="empty"></span>'}</button>`;
+$('grid').innerHTML=h;let s=0,k=E[24]?24:23;while(E[k--])s++;$('sum').textContent=`이번 달 ${Object.keys(E).length}일을 남겼고, ${s}일째 이어 쓰고 있어요.`;
+const e=E[sel];$('entry').innerHTML='<p class="f"></p><p class="f"></p><p class="t"></p>';const p=$('entry').children;p[0].textContent=`12월 ${sel}일, ${dayName(sel)} · 타로 ${C[e.c].n}`;p[1].textContent=e.f;p[2].textContent=e.t||M[e.m][0];
+const m=top1('m'),c=top1('c'),g={};Object.values(E).filter(x=>x.m<2).forEach(x=>g[x.c]=(g[x.c]||0)+1);const good=Object.entries(g).sort((x,y)=>y[1]-x[1])[0];
+$('rec').innerHTML=`<li>가장 많았던 기분<b>${M[m[0]][0]} ${m[1]}일</b></li><li>가장 자주 고른 타로<b>${C[c[0]].n} ${c[1]}번</b></li><li>기분 좋은 날 자주 나온 타로<b>${C[good[0]].n} ${good[1]}번</b></li>`}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){sel=+b.dataset.d;draw()}};
+$('nav').onclick=e=>{if(e.target.dataset.t)show(e.target.dataset.t)};
+</script></body></html>
