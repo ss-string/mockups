@@ -1,0 +1,38 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>고민 먼저 묻기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 var(--font-sans,-apple-system,"Apple SD Gothic Neo",sans-serif);color:var(--foreground,#171717);background:var(--background,#fff);word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;padding:0 16px;border:1px solid var(--border,#ccc);border-radius:10px;background:var(--card,#fff)}
+.s{max-width:400px;min-height:420px;border:1px solid var(--border,#ccc);border-radius:14px;padding:20px}
+h2{font-size:22px;line-height:1.4;margin:0 0 16px}h3{font-size:16px;margin:24px 0 8px}p{margin:0 0 12px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g button{min-height:64px;padding:0 4px}
+.p{width:100%;background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent;font-weight:600}
+.b{border:0;padding:0;min-height:44px;background:none;color:var(--muted-foreground,#666);text-decoration:underline}
+.f{display:grid;grid-template-columns:repeat(13,1fr);gap:5px 3px}.f button{min-height:0;height:46px;padding:0;border-radius:4px;background:var(--muted,#ddd)}.f .x{visibility:hidden}
+.f.mix button{animation:m .3s infinite alternate}.f.mix button:nth-child(2n){animation-direction:alternate-reverse}@keyframes m{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+.c{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:14px}.c div{border:1px solid var(--border,#ccc);border-radius:8px;padding:14px 4px}
+.sum span{cursor:pointer}.on{background:var(--accent,#eee);color:var(--accent-foreground,#171717);box-shadow:0 0 0 3px var(--accent,#eee)}
+.r{border-top:1px solid var(--border,#ccc);padding:12px 0;font-size:15px}.r q{display:block;margin-top:4px;color:var(--muted-foreground,#666)}
+.pair{display:flex;justify-content:space-around;align-items:center;text-align:center;font-size:14px;padding:6px 0 10px}.pair b{display:block;font-size:34px;line-height:1.3}
+@media(prefers-reduced-motion:reduce){.f button{animation:none!important}}body{padding:16px}.s{margin:0 auto}
+</style></head><body><main class="s" id="s" aria-live="polite"></main><script>
+const D={
+전반:['오늘은 내 방식이 또렷해지는 날이라, 남의 속도에 맞추면 쉽게 지칠 수 있어요.','아침에는 두 가지 일 사이에서 마음이 갈리기 쉬워요.','낮에 잠깐 혼자 있는 시간을 두고 무엇이 먼저인지 골라 보세요.','저녁에는 기대하는 일 하나를 떠올리며 마무리해 보세요.'],
+금전:['오늘은 남이 쓰는 돈과 내 돈을 견주기 쉬운 날이에요.','사고 싶은 마음과 아끼고 싶은 마음이 부딪혀 쉽게 정하지 못할 수 있어요.','바로 결제하지 말고, 이번 달에 남은 돈부터 조용히 확인해 보세요.','급하지 않은 것은 미루고, 모으고 싶은 목표를 하나 적어 두면 좋아요.'],
+연애:['오늘은 내 마음과 상대의 마음을 같은 높이에 놓고 보는 날이에요.','서로 원하는 것이 조금 달라서 작은 말에도 서운해지기 쉬워요.','바로 따지거나 답을 내기보다, 내가 정말 바라는 것이 무엇인지 혼자 먼저 정리해 보세요.','정리가 되면 기대하는 것 한 가지만 부드럽게 말해 보세요.'],
+결혼:['오늘은 누가 더 했는지 따지기 쉬운 날이에요. 함께한 몫을 먼저 보세요.','중요한 결정에서 두 사람의 생각이 엇갈릴 수 있어요.','오늘 결론을 내기보다 각자 생각할 시간을 두는 편이 좋아요.','그다음 둘이 함께 바라는 모습 하나를 이야기해 보세요.'],
+직장:['오늘은 동료와 나를 견주거나 일의 몫을 따지게 되기 쉬운 날이에요.','두 가지 일이나 의견 사이에서 방향을 정하기 어려울 수 있어요.','메시지를 잠시 닫고, 혼자 우선순위를 적어 보세요.','정한 뒤에는 해 보고 싶던 일 쪽으로 작은 것 하나를 시작해 보세요.'],
+건강:['오늘은 평소 습관이 그대로 드러나는 날이에요.','쉬고 싶은 마음과 해야 할 일이 부딪혀 쉬는 때를 놓치기 쉬워요.','조용히 혼자 쉬는 시간을 먼저 정해 두세요.','잠들기 전에 몸이 편해지는 일 하나로 마무리해 보세요.'],
+인간관계:['오늘은 비슷한 사람과 가까워지고, 그만큼 견주기도 쉬운 날이에요.','친한 사이에서도 생각이 엇갈려 망설일 수 있어요.','바로 나서지 말고 한 발 물러나 내 생각부터 정리해 보세요.','그다음 편한 사람 한 명에게 먼저 안부를 전해 보세요.'],
+학업:['오늘은 남의 진도와 견주면 지치기 쉬운 날이에요.','무엇부터 할지 정하지 못해 시작이 늦어질 수 있어요.','혼자 조용히 할 수 있는 자리에서 한 과목만 골라 보세요.','끝낸 뒤에는 이 공부를 왜 시작했는지 떠올려 보세요.'],
+가족:['오늘은 서로 닮은 점이 반갑기도, 부딪히기도 하는 날이에요.','내 마음과 가족의 기대가 달라 답하기 어려울 수 있어요.','바로 답하지 말고 생각할 시간을 달라고 말해도 괜찮아요.','마음이 가라앉으면 고마웠던 일 하나를 짧게 전해 보세요.']};
+const C=[['연인','역방향','마음이 엇갈려 고르기 어려운 때예요.'],['은둔자','정방향','혼자 조용히 답을 찾는 때예요.'],['별','정방향','희망을 다시 품는 때예요.']];
+const s=document.getElementById('s'),W=n=>n==='전반'?'오늘 하루':n;let k,n;
+const on=(q,f)=>s.querySelectorAll(q).forEach((e,i)=>e.onclick=()=>f(e,i));
+function ask(){s.innerHTML='<h2>오늘 무엇이 마음 쓰이나요?</h2><div class="g">'+Object.keys(D).map(x=>`<button>${x}</button>`).join('')+'</div>';on('.g button',e=>{k=e.textContent;think()})}
+function think(){s.innerHTML=`<button class="b">다른 고민 고르기</button><h2>${W(k)}에서 무엇이 걱정인지<br>한번 생각해 보세요</h2><p>떠올랐다면 카드 섞기를 눌러 주세요.</p><button class="p">카드 섞기</button>`;on('.b',ask);on('.p',()=>{pick(true);setTimeout(()=>pick(false),1300)})}
+function pick(m){n=0;s.innerHTML=`<h2>${m?'카드를 섞고 있어요':'마음 가는 카드 세 장을 고르세요'}</h2><p id="n">${m?'고민을 떠올려 주세요.':'0 / 3'}</p><div class="f ${m?'mix':''}">${Array.from({length:78},(_,i)=>`<button aria-label="카드 ${i+1}" ${m?'disabled':''}></button>`).join('')}</div>`;if(!m)on('.f button',e=>{if(n>2)return;e.className='x';document.getElementById('n').textContent=++n+' / 3';if(n===3)setTimeout(show,500)})}
+function show(){const P=k==='전반'?['아침','낮','저녁']:['시작','중간','마무리'],d=D[k];
+s.innerHTML=`<p>${k}</p><div class="c">${C.map((c,i)=>`<div><b>${c[0]}</b><br>${c[1]}<br>${P[i]}</div>`).join('')}</div><h3>오늘의 요약</h3><p class="sum">${d.map(x=>`<span role="button" tabindex="0">${x}</span>`).join(' ')}</p><h3>왜 이렇게 나왔나요?</h3>
+<div class="r"><b>사주: 나란한 날</b><div class="pair"><span>나의 일간<b>癸</b>계, 물</span><span>= 같은 기운 =</span><span>오늘의 일진<b>癸酉</b>계유, 물</span></div>나와 오늘의 기운이 같아서, 나와 남을 견주는 마음이 주제예요.<q>${d[0]}</q></div>`+C.map((c,i)=>`<div class="r"><b>${P[i]} 카드: ${c[0]} ${c[1]}</b><br>${c[2]}<q>${d[i+1]}</q></div>`).join('')+'<button class="b">처음부터 다시 (시안용)</button>';
+const r=s.querySelectorAll('.r'),z=s.querySelectorAll('.sum span'),hi=i=>{r.forEach((e,j)=>e.classList.toggle('on',i===j));z.forEach((e,j)=>e.classList.toggle('on',i===j))};z.forEach((e,i)=>{e.onclick=()=>hi(i);e.onkeydown=v=>{if(v.key==='Enter')hi(i)}});on('.b',ask)}
+ask()</script></body></html>
